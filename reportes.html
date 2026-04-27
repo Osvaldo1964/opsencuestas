@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpsEncuestas - Reportes</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="dashboard.html">
+                <img src="assets/images/logo.png" alt="Logo" height="30" class="me-2 bg-white rounded p-1" style="object-fit: contain;">
+                OpsEncuestas
+            </a>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item me-3">
+                        <span class="nav-link text-white fw-medium" id="user-display">Cargando...</span>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-light btn-sm text-primary fw-bold px-3 py-2" onclick="logout()">
+                            <i class="bi bi-box-arrow-right"></i> Salir
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Interno -->
+    <div class="bg-white border-bottom py-3 mb-5">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h4 class="m-0 fw-bold text-primary"><i class="bi bi-bar-chart-line"></i> REPORTES</h4>
+            <a href="dashboard.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Volver al Menú</a>
+        </div>
+    </div>
+
+    <!-- Tarjetas de reportes -->
+    <div class="container mb-5">
+        <div class="row g-4 justify-content-center">
+
+            <!-- Tarjeta: Gráficas -->
+            <div class="col-md-5 col-lg-4">
+                <a href="graficas.html" class="menu-card" style="border-top: 4px solid #6f42c1;">
+                    <i class="bi bi-pie-chart-fill icon" style="color:#6f42c1;"></i>
+                    <h4>Gráficas</h4>
+                    <p class="text-muted mt-2 text-center" style="font-size:0.9rem;">
+                        Visualiza resultados de las encuestas en gráficas de barras, dona y más.
+                    </p>
+                </a>
+            </div>
+
+            <!-- Tarjeta: Resumen General -->
+            <div class="col-md-5 col-lg-4">
+                <a href="#" class="menu-card" style="border-top: 4px solid #0dcaf0;" onclick="Swal.fire({icon:'info',title:'Próximamente',text:'Módulo de resumen estadístico en desarrollo.'})">
+                    <i class="bi bi-clipboard2-data-fill icon" style="color:#0dcaf0;"></i>
+                    <h4>Resumen General</h4>
+                    <p class="text-muted mt-2 text-center" style="font-size:0.9rem;">
+                        Tabla consolidada con totales y porcentajes de cada campo.
+                    </p>
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/app.js"></script>
+    <script>checkAuth();</script>
+</body>
+</html>

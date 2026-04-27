@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpsEncuestas - Configuración</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="dashboard.html">
+                <img src="assets/images/logo.png" alt="Logo" height="30" class="me-2 bg-white rounded p-1"
+                    style="object-fit: contain;">
+                OpsEncuestas
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item me-3">
+                        <span class="nav-link text-white fw-medium" id="user-display">Cargando...</span>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-light btn-sm text-primary fw-bold px-3 py-2" onclick="logout()">
+                            <i class="bi bi-box-arrow-right"></i> Salir
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Interno -->
+    <div class="bg-white border-bottom py-3 mb-4">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h4 class="m-0 fw-bold text-primary"><i class="bi bi-gear"></i> Módulo de Configuración</h4>
+            <a href="dashboard.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Volver al Menú</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container mb-5 settings-section">
+
+        <!-- Sub Tarjetas -->
+        <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3" data-modulo="1">
+                <div class="card text-center p-3 sub-card btn btn-outline-primary w-100"
+                    onclick="showSection('general')">
+                    <i class="bi bi-building fs-3 mb-2"></i>
+                    <h6 class="m-0">Datos Generales</h6>
+                </div>
+            </div>
+            <div class="col-6 col-md-3" data-modulo="2">
+                <div class="card text-center p-3 sub-card btn btn-outline-primary w-100"
+                    onclick="showSection('usuarios'); loadUsers();">
+                    <i class="bi bi-people fs-3 mb-2"></i>
+                    <h6 class="m-0">Usuarios</h6>
+                </div>
+            </div>
+            <div class="col-6 col-md-3" data-modulo="3">
+                <div class="card text-center p-3 sub-card btn btn-outline-primary w-100"
+                    onclick="showSection('roles'); loadRoles();">
+                    <i class="bi bi-person-badge fs-3 mb-2"></i>
+                    <h6 class="m-0">Roles</h6>
+                </div>
+            </div>
+            <div class="col-6 col-md-3" data-modulo="4">
+                <div class="card text-center p-3 sub-card btn btn-outline-primary w-100"
+                    onclick="showSection('permisos')">
+                    <i class="bi bi-shield-lock fs-3 mb-2"></i>
+                    <h6 class="m-0">Permisos</h6>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vista de Datos Generales -->
+        <div id="section-general" class="card config-panel d-none">
+            <div class="card-header"><i class="bi bi-building"></i> Configuración de Datos Generales</div>
+            <div class="card-body">
+                <form id="formGeneral">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Nombre Empresa</label>
+                            <input type="text" class="form-control" id="nombre_institucion">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">NIT</label>
+                            <input type="text" class="form-control" id="nit">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Teléfono</label>
+                            <input type="text" class="form-control" id="telefono">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-bold">Dirección</label>
+                            <input type="text" class="form-control" id="direccion">
+                        </div>
+                    </div>
+                    <div class="mt-4 text-end">
+                        <button type="submit" class="btn btn-primary-custom text-white" data-modulo="1" data-perm="w"><i class="bi bi-save"></i>
+                            Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Vista de Usuarios -->
+        <div id="section-usuarios" class="card config-panel d-none">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-people"></i> Gestión de Usuarios</span>
+                <button class="btn btn-sm btn-primary text-white" onclick="openUserModal()" data-modulo="2" data-perm="w"><i class="bi bi-plus"></i> Nuevo Usuario</button>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover mt-3">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Username</th>
+                                <th>Nombre Completo</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-tbody">
+                            <!-- dinamicamente insertado -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vista de Roles -->
+        <div id="section-roles" class="card config-panel d-none">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-person-badge"></i> Gestión de Roles</span>
+                <button class="btn btn-sm btn-primary text-white" onclick="openRoleModal()" data-modulo="3" data-perm="w"><i class="bi bi-plus"></i> Nuevo Rol</button>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover mt-3">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Descripción</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="roles-tbody">
+                            <!-- dinamicamente insertado -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Vista de Permisos -->
+        <div id="section-permisos" class="card config-panel d-none">
+            <div class="card-header"><i class="bi bi-shield-lock"></i> Gestión de Permisos (RWUD)</div>
+            <div class="card-body">
+                <div class="row align-items-center mb-4">
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Seleccione un Rol para gestionar:</label>
+                        <select class="form-select" id="permisoRolSelect" onchange="loadPermisosMatriz()">
+                            <option value="">Seleccione un Rol...</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div id="permisosMatrizContainer" class="d-none">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover text-center align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="text-start">Módulo</th>
+                                    <th>Leer (Ver)</th>
+                                    <th>Escribir (Crear)</th>
+                                    <th>Actualizar</th>
+                                    <th>Eliminar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="permisos-tbody">
+                                <!-- dinámico -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-end mt-3">
+                        <button id="btnGuardarPermisos" class="btn btn-primary-custom text-white" onclick="savePermisos()" data-modulo="4" data-perm="w"><i class="bi bi-save"></i> Guardar Permisos</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal Roles -->
+    <div class="modal fade" id="roleModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="formRole">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title" id="roleModalTitle">Nuevo Rol</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="roleId">
+                        <div class="mb-3">
+                            <label class="form-label">Nombre del Rol *</label>
+                            <input type="text" class="form-control" id="roleNombre" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Descripción</label>
+                            <input type="text" class="form-control" id="roleDesc">
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Usuarios -->
+    <div class="modal fade" id="userModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form id="formUser">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title" id="userModalTitle">Nuevo Usuario</h5>
+                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <input type="hidden" id="userId">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Username *</label>
+                                <input type="text" class="form-control" id="userUsername" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Clave</label>
+                                <input type="password" class="form-control" id="userPassword" placeholder="Solo para modificar" autocomplete="new-password">
+                                <small class="text-muted" id="userPasswordHelp" style="font-size:11px;">Requerida en creación</small>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Nombre Completo *</label>
+                            <input type="text" class="form-control" id="userNombre" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Rol *</label>
+                                <select class="form-select" id="userRol" required>
+                                    <option value="">Cargando...</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Estado</label>
+                                <select class="form-select" id="userEstado">
+                                    <option value="1">Activo</option>
+                                    <option value="0">Inactivo</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="assets/js/app.js"></script>
+    <script>
+        checkAuth();
+
+        const roleModal = new bootstrap.Modal(document.getElementById('roleModal'));
+        const userModal = new bootstrap.Modal(document.getElementById('userModal'));
+
+        // Mostrar sección inicial
+        showSection('general');
+        loadGeneralConfig();
+
+        function showSection(id) {
+            document.querySelectorAll('.config-panel').forEach(panel => panel.classList.add('d-none'));
+            document.getElementById('section-' + id).classList.remove('d-none');
+        }
+
+        // ================= CONFIG GENERAL ================= //
+        async function loadGeneralConfig() {
+            try {
+                const response = await fetchWithAuth('/Controllers/SettingsController.php');
+                if (response) {
+                    const data = await response.json();
+                    document.getElementById('nombre_institucion').value = data.nombre_institucion || '';
+                    document.getElementById('nit').value = data.nit || '';
+                    document.getElementById('telefono').value = data.telefono || '';
+                    document.getElementById('direccion').value = data.direccion || '';
+                }
+            } catch (err) {
+                console.error("Error cargando configuración", err);
+            }
+        }
+
+        document.getElementById('formGeneral').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const payload = {
+                nombre_institucion: document.getElementById('nombre_institucion').value,
+                nit: document.getElementById('nit').value,
+                telefono: document.getElementById('telefono').value,
+                direccion: document.getElementById('direccion').value
+            };
+            try {
+                const response = await fetchWithAuth('/Controllers/SettingsController.php', { method: 'POST', body: JSON.stringify(payload) });
+                if (response && response.ok) Swal.fire('¡Éxito!', 'Configuración guardada exitosamente', 'success');
+            } catch (err) { Swal.fire('Error', 'No se pudo guardar la configuración', 'error'); }
+        });
+
+        // ================= ROLES ================= //
+        let currentRoles = [];
+        async function loadRoles() {
+            try {
+                const response = await fetchWithAuth('/Controllers/RoleController.php');
+                if (response) {
+                    currentRoles = await response.json();
+                    const tbody = document.getElementById('roles-tbody');
+                    tbody.innerHTML = '';
+                    currentRoles.forEach(r => {
+                        tbody.innerHTML += `
+                            <tr>
+                                <td>${r.id}</td>
+                                <td>${r.nombre}</td>
+                                <td>${r.descripcion || ''}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="editRole(${r.id})"><i class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="deleteRole(${r.id})"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                    
+                    // Rellenar combobox de usuarios
+                    const userRolSel = document.getElementById('userRol');
+                    userRolSel.innerHTML = '<option value="">Seleccione...</option>';
+                    const permisoRolSel = document.getElementById('permisoRolSelect');
+                    permisoRolSel.innerHTML = '<option value="">Seleccione un Rol...</option>';
+                    currentRoles.forEach(r => {
+                        userRolSel.innerHTML += `<option value="${r.id}">${r.nombre}</option>`;
+                        permisoRolSel.innerHTML += `<option value="${r.id}">${r.nombre}</option>`;
+                    });
+                }
+            } catch (err) { console.error(err); }
+        }
+
+        function openRoleModal() {
+            document.getElementById('roleId').value = '';
+            document.getElementById('roleNombre').value = '';
+            document.getElementById('roleDesc').value = '';
+            document.getElementById('roleModalTitle').textContent = 'Nuevo Rol';
+            roleModal.show();
+        }
+
+        function editRole(id) {
+            const r = currentRoles.find(x => x.id == id);
+            if(r) {
+                document.getElementById('roleId').value = r.id;
+                document.getElementById('roleNombre').value = r.nombre;
+                document.getElementById('roleDesc').value = r.descripcion;
+                document.getElementById('roleModalTitle').textContent = 'Editar Rol';
+                roleModal.show();
+            }
+        }
+
+        async function deleteRole(id) {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "Esta acción no se puede deshacer.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then(async (result) => {
+                if (result.isConfirmed) {
+                    const response = await fetchWithAuth('/Controllers/RoleController.php?id='+id, { method: 'DELETE' });
+                    if (response && response.ok) { loadRoles(); Swal.fire('Eliminado', 'Rol eliminado con éxito', 'success'); } 
+                    else { Swal.fire('Error', 'No se pudo eliminar, posiblemente en uso.', 'error'); }
+                }
+            });
+        }
+
+        document.getElementById('formRole').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const id = document.getElementById('roleId').value;
+            const payload = {
+                nombre: document.getElementById('roleNombre').value,
+                descripcion: document.getElementById('roleDesc').value
+            };
+            if(id) payload.id = id;
+
+            const response = await fetchWithAuth('/Controllers/RoleController.php', { 
+                method: id ? 'PUT' : 'POST', 
+                body: JSON.stringify(payload) 
+            });
+            if (response && response.ok) {
+                roleModal.hide();
+                loadRoles();
+                Swal.fire('¡Éxito!', 'Rol guardado.', 'success');
+            } else { Swal.fire('Error', 'Error al guardar el rol', 'error'); }
+        });
+
+        // ================= USUARIOS ================= //
+        let currentUsers = [];
+        async function loadUsers() {
+            if(currentRoles.length === 0) await loadRoles();
+            try {
+                const response = await fetchWithAuth('/Controllers/UserController.php');
+                if (response) {
+                    currentUsers = await response.json();
+                    const tbody = document.getElementById('users-tbody');
+                    tbody.innerHTML = '';
+                    currentUsers.forEach(u => {
+                        const estadoHtml = u.estado == 1 ? '<span class="badge bg-success">Activo</span>' : '<span class="badge bg-danger">Inactivo</span>';
+                        tbody.innerHTML += `
+                            <tr>
+                                <td>${u.id}</td>
+                                <td>${u.username}</td>
+                                <td>${u.nombre_completo}</td>
+                                <td>${u.rol_nombre || 'N/A'}</td>
+                                <td>${estadoHtml}</td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="editUser(${u.id})"><i class="bi bi-pencil"></i></button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="deleteUser(${u.id})"><i class="bi bi-trash"></i></button>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                }
+            } catch (err) { console.error(err); }
+        }
+
+        function openUserModal() {
+            document.getElementById('userId').value = '';
+            document.getElementById('userUsername').value = '';
+            document.getElementById('userPassword').value = '';
+            document.getElementById('userPassword').required = true;
+            document.getElementById('userPasswordHelp').textContent = 'Requerida para nuevo usuario';
+            document.getElementById('userNombre').value = '';
+            document.getElementById('userRol').value = '';
+            document.getElementById('userEstado').value = '1';
+            document.getElementById('userModalTitle').textContent = 'Nuevo Usuario';
+            userModal.show();
+        }
+
+        function editUser(id) {
+            const u = currentUsers.find(x => x.id == id);
+            if(u) {
+                document.getElementById('userId').value = u.id;
+                document.getElementById('userUsername').value = u.username;
+                document.getElementById('userPassword').value = '';
+                document.getElementById('userPassword').required = false;
+                document.getElementById('userPasswordHelp').textContent = 'Déjalo vacío si no deseas cambiarla';
+                document.getElementById('userNombre').value = u.nombre_completo;
+                document.getElementById('userRol').value = u.rol_id;
+                document.getElementById('userEstado').value = u.estado;
+                document.getElementById('userModalTitle').textContent = 'Editar Usuario';
+                userModal.show();
+            }
+        }
+
+        async function deleteUser(id) {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "¿Eliminar este usuario definitivamente?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then(async (result) => {
+                if (result.isConfirmed) {
+                    const response = await fetchWithAuth('/Controllers/UserController.php?id='+id, { method: 'DELETE' });
+                    if (response && response.ok) { loadUsers(); Swal.fire('Eliminado', 'Usuario eliminado', 'success'); } 
+                    else { Swal.fire('Error', 'No se pudo eliminar.', 'error'); }
+                }
+            });
+        }
+
+        document.getElementById('formUser').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const id = document.getElementById('userId').value;
+            const payload = {
+                username: document.getElementById('userUsername').value,
+                password: document.getElementById('userPassword').value,
+                nombre_completo: document.getElementById('userNombre').value,
+                rol_id: document.getElementById('userRol').value,
+                estado: document.getElementById('userEstado').value
+            };
+            if(id) payload.id = id;
+
+            const response = await fetchWithAuth('/Controllers/UserController.php', { 
+                method: id ? 'PUT' : 'POST', 
+                body: JSON.stringify(payload) 
+            });
+            if (response && response.ok) {
+                userModal.hide();
+                loadUsers();
+                Swal.fire('¡Éxito!', 'Usuario guardado.', 'success');
+            } else { 
+                const res = await response.json();
+                Swal.fire('Error', res.message || 'Error al guardar el usuario', 'error'); 
+            }
+        });
+
+        // ================= PERMISOS (RWUD) ================= //
+        async function loadPermisosMatriz() {
+            const rol_id = document.getElementById('permisoRolSelect').value;
+            const container = document.getElementById('permisosMatrizContainer');
+            const tbody = document.getElementById('permisos-tbody');
+            
+            if (!rol_id) {
+                container.classList.add('d-none');
+                return;
+            }
+            
+            try {
+                const response = await fetchWithAuth('/Controllers/PermissionController.php?rol_id=' + rol_id);
+                if (response && response.ok) {
+                    const data = await response.json();
+                    tbody.innerHTML = '';
+                    
+                    data.forEach(m => {
+                        // Usamos form-switch de bootstrap
+                        tbody.innerHTML += `
+                            <tr data-mod="${m.modulo_id}">
+                                <td class="text-start fw-medium">${m.modulo_nombre}</td>
+                                <td>
+                                    <div class="form-check form-switch d-flex justify-content-center">
+                                        <input class="form-check-input rwud-cb" type="checkbox" data-type="r" ${m.r_read == 1 ? 'checked' : ''}>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="form-check form-switch d-flex justify-content-center">
+                                        <input class="form-check-input rwud-cb" type="checkbox" data-type="w" ${m.w_write == 1 ? 'checked' : ''}>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="form-check form-switch d-flex justify-content-center">
+                                        <input class="form-check-input rwud-cb" type="checkbox" data-type="u" ${m.u_update == 1 ? 'checked' : ''}>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="form-check form-switch d-flex justify-content-center">
+                                        <input class="form-check-input rwud-cb" type="checkbox" data-type="d" ${m.d_delete == 1 ? 'checked' : ''}>
+                                    </div>
+                                </td>
+                            </tr>
+                        `;
+                    });
+                    container.classList.remove('d-none');
+                }
+            } catch (err) {
+                console.error(err);
+                Swal.fire("Error", "Error cargando matriz de permisos", "error");
+            }
+        }
+
+        async function savePermisos() {
+            const btn = document.getElementById('btnGuardarPermisos');
+            const originalText = btn.innerHTML;
+            const rol_id = document.getElementById('permisoRolSelect').value;
+            
+            if(!rol_id) return;
+            
+            btn.innerHTML = 'Guardando...';
+            btn.disabled = true;
+
+            const tbody = document.getElementById('permisos-tbody');
+            const permisos = [];
+
+            tbody.querySelectorAll('tr').forEach(tr => {
+                const mod_id = tr.getAttribute('data-mod');
+                const r = tr.querySelector('input[data-type="r"]').checked ? 1 : 0;
+                const w = tr.querySelector('input[data-type="w"]').checked ? 1 : 0;
+                const u = tr.querySelector('input[data-type="u"]').checked ? 1 : 0;
+                const d = tr.querySelector('input[data-type="d"]').checked ? 1 : 0;
+                
+                permisos.push({ modulo_id: mod_id, r_read: r, w_write: w, u_update: u, d_delete: d });
+            });
+
+            try {
+                const response = await fetchWithAuth('/Controllers/PermissionController.php', {
+                    method: 'POST',
+                    body: JSON.stringify({ rol_id: rol_id, permisos: permisos })
+                });
+                
+                if (response && response.ok) {
+                    Swal.fire('¡Guardado!', '¡Permisos guardados satisfactoriamente!', 'success');
+                } else {
+                    const data = await response.json();
+                    Swal.fire('Error', data.message || 'No se pudieron guardar los permisos.', 'error');
+                }
+            } catch (error) {
+                console.error(error);
+                Swal.fire("Error", "Ocurrió un error en la solicitud.", "error");
+            } finally {
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }
+        }
+
+    </script>
+</body>
+
+</html>

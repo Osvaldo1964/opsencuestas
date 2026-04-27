@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpsEncuestas - Digitar Encuesta</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="dashboard.html">
+                <img src="assets/images/logo.png" alt="Logo" height="30" class="me-2 bg-white rounded p-1" style="object-fit: contain;">
+                OpsEncuestas
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item me-3">
+                        <span class="nav-link text-white fw-medium" id="user-display">Cargando...</span>
+                    </li>
+                    <li class="nav-item">
+                        <button class="btn btn-light btn-sm text-primary fw-bold px-3 py-2" onclick="logout()">
+                            <i class="bi bi-box-arrow-right"></i> Salir
+                        </button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Interno -->
+    <div class="bg-white border-bottom py-3 mb-4">
+        <div class="container d-flex justify-content-between align-items-center">
+            <h4 class="m-0 fw-bold text-primary"><i class="bi bi-clipboard-data"></i> GESTIÓN DE ENCUESTAS</h4>
+            <a href="dashboard.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Volver al Menú</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container-fluid px-4 mb-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                <p class="m-0 text-muted fw-bold">Gestión de Encuestas (Especiales)</p>
+                <div>
+                    <button class="btn btn-success btn-sm" onclick="exportExcel()"><i class="bi bi-file-earmark-excel"></i> Excel</button>
+                    <button class="btn btn-primary text-white btn-sm ms-2" onclick="openModal()"><i class="bi bi-plus-lg"></i> Nueva Encuesta</button>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table id="encuestasTable" class="table table-hover table-striped align-middle w-100">
+                        <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>Matrícula</th>
+                                <th>Suscriptor</th>
+                                <th>Dirección</th>
+                                <th>Estrato</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Llenado por DataTables -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Formulario (3 Secciones) -->
+    <div class="modal fade" id="encuestaModal" data-bs-backdrop="static" tabindex="-1">
+        <div class="modal-dialog modal-xl modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title" id="encuestaModalTitle">Actualizar Registro</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="formEncuesta">
+                        <!-- ID oculto -->
+                        <input type="hidden" id="id_especial" name="id_especial">
+
+                        <div class="row">
+                            <!-- BLOQUE 1: Información Básica -->
+                            <div class="col-lg-4 border-end pb-3">
+                                <h6 class="text-success fw-bold border-bottom pb-2 mb-3">Información Básica</h6>
+                                
+                                <div class="row g-2 mb-2">
+                                    <div class="col-6">
+                                        <label class="form-label mb-0 small fw-bold">Matrícula</label>
+                                        <input type="text" class="form-control form-control-sm" id="matr_especial" name="matr_especial">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label mb-0 small fw-bold">Medidor</label>
+                                        <input type="text" class="form-control form-control-sm" id="medi_especial" name="medi_especial">
+                                    </div>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label mb-0 small fw-bold">Suscriptor</label>
+                                    <input type="text" class="form-control form-control-sm" id="susc_especial" name="susc_especial">
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-6">
+                                        <label class="form-label mb-0 small fw-bold">Teléfono</label>
+                                        <input type="text" class="form-control form-control-sm" id="tele_especial" name="tele_especial">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label mb-0 small fw-bold">Email</label>
+                                        <input type="email" class="form-control form-control-sm" id="email_especial" name="email_especial">
+                                    </div>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label mb-0 small fw-bold">Dirección</label>
+                                    <input type="text" class="form-control form-control-sm" id="dire_especial" name="dire_especial">
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">Barrio</label>
+                                        <input type="text" class="form-control form-control-sm" id="barr_especial" name="barr_especial">
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">Latitud</label>
+                                        <input type="text" class="form-control form-control-sm" id="lati_especial" name="lati_especial">
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">Longitud</label>
+                                        <input type="text" class="form-control form-control-sm" id="long_especial" name="long_especial">
+                                    </div>
+                                </div>
+                                <div class="mb-2">
+                                    <label class="form-label mb-0 small fw-bold">Efectividad</label>
+                                    <select class="form-select form-select-sm" id="efect_especial" name="efect_especial">
+                                        <option value="">Seleccione...</option>
+                                        <option value="EFECTIVA">EFECTIVA</option>
+                                        <option value="PREDIO DESOCUPADO">PREDIO DESOCUPADO</option>
+                                        <option value="PREDIO CERRADO">PREDIO CERRADO</option>
+                                        <option value="SIN INFORMACION">SIN INFORMACION</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- BLOQUE 2: Detalles Técnicos -->
+                            <div class="col-lg-4 border-end pb-3">
+                                <h6 class="text-success fw-bold border-bottom pb-2 mb-3">Detalles Técnicos</h6>
+                                
+                                <div class="row g-2 mb-2">
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">Estrato</label>
+                                        <input type="text" class="form-control form-control-sm" id="estr_especial" name="estr_especial">
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">Habitantes</label>
+                                        <input type="number" class="form-control form-control-sm" id="habi_especial" name="habi_especial" value="0">
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">Frecuencia</label>
+                                        <input type="number" class="form-control form-control-sm" id="frec_especial" name="frec_especial" value="0">
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-6">
+                                        <label class="form-label mb-0 small fw-bold">Horas Servicio</label>
+                                        <input type="number" class="form-control form-control-sm" id="defr_especial" name="defr_especial" value="0">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label mb-0 small fw-bold">Almacenamiento</label>
+                                        <select class="form-select form-select-sm" id="alma_especial" name="alma_especial">
+                                            <option value="">Seleccione...</option>
+                                            <option value="SI">SI</option>
+                                            <option value="NO">NO</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-6">
+                                        <label class="form-label mb-0 small fw-bold">Tipo Almac.</label>
+                                        <select class="form-select form-select-sm" id="tial_especial" name="tial_especial">
+                                            <option value="">Seleccione...</option>
+                                            <option value="TANQUE ELEVADO">TANQUE ELEVADO</option>
+                                            <option value="ALBERCA SUBTERRANEA">ALBERCA SUBTERRANEA</option>
+                                            <option value="OTROS">OTROS</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label mb-0 small fw-bold">Cuál (Otro)</label>
+                                        <input type="text" class="form-control form-control-sm" id="deal_especial" name="deal_especial">
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">Largo</label>
+                                        <input type="number" step="0.01" class="form-control form-control-sm" id="larg_especial" name="larg_especial" value="0.00">
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">Ancho</label>
+                                        <input type="number" step="0.01" class="form-control form-control-sm" id="anch_especial" name="anch_especial" value="0.00">
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">Alto</label>
+                                        <input type="number" step="0.01" class="form-control form-control-sm" id="alto_especial" name="alto_especial" value="0.00">
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">Puntos Hidra</label>
+                                        <input type="number" class="form-control form-control-sm" id="punt_especial" name="punt_especial" value="0">
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">Tipo Vivien.</label>
+                                        <select class="form-select form-select-sm" id="vivi_especial" name="vivi_especial">
+                                            <option value="">Seleccione...</option>
+                                            <option value="CASA UNIFAMILIAR">CASA UNIFAMILIAR</option>
+                                            <option value="APARTAMENTO">APARTAMENTO</option>
+                                            <option value="OTRO">OTRO</option>
+                                            <option value="MEJORA">MEJORA</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">Cuál (Otro)</label>
+                                        <input type="text" class="form-control form-control-sm" id="devi_especial" name="devi_especial">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- BLOQUE 3: Estructura y Zona -->
+                            <div class="col-lg-4 pb-3">
+                                <h6 class="text-success fw-bold border-bottom pb-2 mb-3">Estructura y Zona</h6>
+                                
+                                <div class="row g-2 mb-2">
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">Tamaño (m²)</label>
+                                        <input type="number" step="0.01" class="form-control form-control-sm" id="tama_especial" name="tama_especial" value="0.00">
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">Nro. Cuartos</label>
+                                        <select class="form-select form-select-sm" id="cuar_especial" name="cuar_especial">
+                                            <option value="">Seleccione...</option>
+                                            <option value="UNA">UNA</option>
+                                            <option value="DOS">DOS</option>
+                                            <option value="TRES">TRES</option>
+                                            <option value="MAS DE TRES">MAS DE TRES</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">Nro. Baños</label>
+                                        <select class="form-select form-select-sm" id="bani_especial" name="bani_especial">
+                                            <option value="">Seleccione...</option>
+                                            <option value="UNO">UNO</option>
+                                            <option value="DOS">DOS</option>
+                                            <option value="TRES">TRES</option>
+                                            <option value="MAS DE TRES">MAS DE TRES</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-6">
+                                        <label class="form-label mb-0 small fw-bold">Tiene Z. Verdes</label>
+                                        <select class="form-select form-select-sm" id="zona_especial" name="zona_especial">
+                                            <option value="">Seleccione...</option>
+                                            <option value="SI">SI</option>
+                                            <option value="NO">NO</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label mb-0 small fw-bold">Frente (mts)</label>
+                                        <input type="number" class="form-control form-control-sm" id="fren_especial" name="fren_especial" value="0">
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-3">
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">Fondo (mts)</label>
+                                        <input type="number" class="form-control form-control-sm" id="fond_especial" name="fond_especial" value="0">
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">Usos</label>
+                                        <select class="form-select form-select-sm" id="usos_especial" name="usos_especial">
+                                            <option value="">Seleccione...</option>
+                                            <option value="RESIDENCIAL">RESIDENCIAL</option>
+                                            <option value="COMERCIAL">COMERCIAL</option>
+                                            <option value="INSTITUCIONAL">INSTITUCIONAL</option>
+                                            <option value="NO TIENE">NO TIENE</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-4">
+                                        <label class="form-label mb-0 small fw-bold">¿Inst. Medidor?</label>
+                                        <select class="form-select form-select-sm" id="inst_especial" name="inst_especial">
+                                            <option value="">Seleccione...</option>
+                                            <option value="SI">SI</option>
+                                            <option value="NO">NO</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="text-center mt-3">
+                                    <button type="submit" class="btn btn-info text-white me-2 px-4 shadow-sm" id="btnActualizar"><i class="bi bi-check-circle"></i> Guardar</button>
+                                    <button type="button" class="btn btn-danger px-4 shadow-sm" data-bs-dismiss="modal"><i class="bi bi-x-circle"></i> Cancelar</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script src="assets/js/app.js"></script>
+    
+    <script>
+        checkAuth(); // Protege y carga permisos visuales
+        
+        let dTable;
+        const myModal = new bootstrap.Modal(document.getElementById('encuestaModal'));
+        
+        $(document).ready(function() {
+            // Inicializar DataTables obteniendo el Token
+            const token = localStorage.getItem('jwt_token');
+            
+            dTable = $('#encuestasTable').DataTable({
+                ajax: {
+                    url: 'api-encuestas/App/Controllers/EncuestaController.php',
+                    type: 'GET',
+                    headers: { 'Authorization': 'Bearer ' + token },
+                    dataSrc: ''
+                },
+                columns: [
+                    { data: 'id_especial' },
+                    { data: 'matr_especial' },
+                    { data: 'susc_especial' },
+                    { data: 'dire_especial' },
+                    { data: 'estr_especial' },
+                    { 
+                        data: 'estado_especial',
+                        render: function(data) {
+                            return data == 1 ? '<span class="badge bg-success">Activo</span>' : '<span class="badge bg-danger">Inactivo</span>';
+                        }
+                    },
+                    {
+                        data: null,
+                        orderable: false,
+                        render: function(data) {
+                            return `
+                                <button class="btn btn-sm btn-success text-white me-1 action-edit" onclick="editRow(${data.id_especial})" title="Editar"><i class="bi bi-pencil-square"></i></button>
+                                <button class="btn btn-sm btn-danger text-white action-delete" onclick="deleteRow(${data.id_especial})" title="Eliminar"><i class="bi bi-trash"></i></button>
+                            `;
+                        }
+                    }
+                ],
+                pageLength: 10,
+                language: {
+                    url: '//cdn.datatables.net/plug-ins/1.13.6/i18n/es-ES.json'
+                },
+                order: [[ 0, "desc" ]] // Mayor ID primero
+            });
+        });
+
+        // Limpiar y abrir manual (POST)
+        function openModal() {
+            document.getElementById('formEncuesta').reset();
+            document.getElementById('id_especial').value = '';
+            document.getElementById('encuestaModalTitle').innerText = 'Nueva Encuesta';
+            myModal.show();
+        }
+
+        // Cargar y abrir manual (PUT)
+        async function editRow(id) {
+            document.getElementById('formEncuesta').reset();
+            document.getElementById('encuestaModalTitle').innerText = 'Actualizar Registro';
+            
+            try {
+                const response = await fetchWithAuth('/Controllers/EncuestaController.php?id=' + id);
+                if(response && response.ok) {
+                    const row = await response.json();
+                    
+                    // Rellenar dinámicamente todo el formulario
+                    for (const [key, value] of Object.entries(row)) {
+                        const input = document.getElementById(key);
+                        if(input) {
+                            input.value = value;
+                        }
+                    }
+                    myModal.show();
+                } else {
+                    Swal.fire('Error', 'No se pudo cargar el registro', 'error');
+                }
+            } catch(e) {
+                console.error(e);
+            }
+        }
+
+        // Eliminar fila
+        function deleteRow(id) {
+            Swal.fire({
+                title: '¿Estás seguro?',
+                text: "No podrás revertirlo.",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#28a745',
+                cancelButtonColor: '#dc3545',
+                confirmButtonText: 'Sí, eliminar',
+                cancelButtonText: 'Cancelar'
+            }).then(async (result) => {
+                if (result.isConfirmed) {
+                    try {
+                        const response = await fetchWithAuth(`/Controllers/EncuestaController.php?id=${id}`, { method: 'DELETE' });
+                        if(response && response.ok) {
+                            dTable.ajax.reload(null, false);
+                            Swal.fire('Eliminado', '', 'success');
+                        } else {
+                            Swal.fire('Error', 'No se pudo eliminar.', 'error');
+                        }
+                    } catch(e) { console.error(e); }
+                }
+            });
+        }
+
+        // Exportar a Excel
+        function exportExcel() {
+            Swal.fire({
+                title: 'Exportar a Excel',
+                text: '¿Deseas exportar TODAS las encuestas o solo las REGISTRADAS (efectivas)?',
+                icon: 'question',
+                showCancelButton: true,
+                showDenyButton: true,
+                confirmButtonText: 'Solo Registradas',
+                denyButtonText: 'Todas',
+                cancelButtonText: 'Cancelar'
+            }).then(async (result) => {
+                if (result.isConfirmed || result.isDenied) {
+                    const type = result.isConfirmed ? 'registradas' : 'todas';
+                    Swal.fire({ title: 'Generando archivo...', allowOutsideClick: false, didOpen: () => { Swal.showLoading() } });
+                    
+                    try {
+                        const response = await fetchWithAuth(`/Controllers/ExportController.php?type=${type}`);
+                        const blob = await response.blob();
+                        const url = window.URL.createObjectURL(blob);
+                        
+                        const a = document.createElement('a');
+                        a.style.display = 'none';
+                        a.href = url;
+                        a.download = `encuestas_${type}.xlsx`;
+                        document.body.appendChild(a);
+                        a.click();
+                        window.URL.revokeObjectURL(url);
+                        
+                        Swal.close();
+                    } catch(e) {
+                        console.error(e);
+                        Swal.fire('Error', 'No se pudo generar el archivo', 'error');
+                    }
+                }
+            });
+        }
+
+        // Enviar Formulario (Submit)
+        document.getElementById('formEncuesta').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const dataObj = {};
+            formData.forEach((value, key) => { dataObj[key] = value; });
+
+            const id = dataObj['id_especial'];
+            const method = id ? 'PUT' : 'POST';
+
+            try {
+                const response = await fetchWithAuth('/Controllers/EncuestaController.php', {
+                    method: method,
+                    body: JSON.stringify(dataObj)
+                });
+                if(response && response.ok) {
+                    myModal.hide();
+                    dTable.ajax.reload(null, false);
+                    Swal.fire('¡Éxito!', 'Registro guardado.', 'success');
+                } else {
+                    Swal.fire('Error', 'Ocurrió un inconveniente al guardar.', 'error');
+                }
+            } catch(e) {
+                console.error(e);
+            }
+        });
+    </script>
+</body>
+</html>

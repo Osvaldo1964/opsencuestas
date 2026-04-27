@@ -1,0 +1,18 @@
+# Dependencias de PHP (Composer)
+api-encuestas/vendor/
+
+# Archivos de configuración sensibles
+api-encuestas/Config/Config.php
+
+# Archivos temporales y de sistema
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# Archivos SQL con datos reales (no subir datos de producción)
+especiales.sql
+update_pass.sql
+
+# Variables de entorno
+.env
