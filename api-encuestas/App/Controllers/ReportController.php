@@ -46,12 +46,13 @@ if (!array_key_exists($field, $allowedFields)) {
     exit();
 }
 
-// Agrupar y contar
+// Agrupar y contar solo los registros actualizados (dig_especial = 1)
 $stmt = $db->prepare("
     SELECT 
         COALESCE(NULLIF(TRIM($field), ''), 'Sin datos') AS label, 
         COUNT(*) AS total 
     FROM especiales 
+    WHERE dig_especial = 1
     GROUP BY label 
     ORDER BY total DESC
 ");
